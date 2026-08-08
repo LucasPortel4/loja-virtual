@@ -880,6 +880,9 @@ body::before {
 .checkout-total-row { display: flex; justify-content: space-between; align-items: center; margin: 24px 0 16px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--font-tech); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
 .checkout-total-row strong { color: var(--accent); font-size: 1rem; }
 .checkout-modal .btn-chrome { width: 100%; }
+.checkout-success { text-align: center; }
+.checkout-success p { color: var(--text-dim); font-size: 0.86rem; line-height: 1.55; margin: 22px 0 16px; }
+.checkout-success .btn-chrome { display: block; box-sizing: border-box; text-decoration: none; }
 
 /* ---------------------------------------------------------------------- */
 /* Toast                                                                     */

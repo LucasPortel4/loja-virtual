@@ -533,11 +533,19 @@ function openCheckout() {
     qs("#checkout-total").textContent = formatBRL(cart.totalPrice());
     qs("#checkout-overlay").classList.add("is-open");
     qs("#checkout-modal").classList.add("is-open");
+    qs("#checkout-form").hidden = false;
+    qs("#checkout-success").hidden = true;
     qs("#checkout-name").focus();
 }
 function closeCheckout() {
     qs("#checkout-overlay").classList.remove("is-open");
     qs("#checkout-modal").classList.remove("is-open");
+}
+function showCheckoutSuccess(url) {
+    qs("#checkout-form").hidden = true;
+    const success = qs("#checkout-success");
+    qs("#checkout-whatsapp-link").href = url;
+    success.hidden = false;
 }
 function initCheckout() {
     qs("#checkout-close").addEventListener("click", closeCheckout);
@@ -549,6 +557,8 @@ function initCheckout() {
         const submit = qs("#checkout-submit");
         if (!name || !email)
             return;
+        // Abrir a janela dentro do gesto do usuário evita bloqueio de pop-up no celular.
+        const whatsappWindow = window.open("about:blank", "_blank");
         submit.disabled = true;
         submit.textContent = "Criando pedido...";
         try {
@@ -562,11 +572,17 @@ function initCheckout() {
                 throw new Error(body.error || "Não foi possível criar o pedido.");
             cart.clear();
             renderCart();
-            closeCheckout();
             toast(`pedido #${body.id} criado. abrindo WhatsApp...`);
-            window.location.assign(body.whatsappUrl);
+            if (whatsappWindow) {
+                whatsappWindow.location.replace(body.whatsappUrl);
+                closeCheckout();
+            }
+            else {
+                showCheckoutSuccess(body.whatsappUrl);
+            }
         }
         catch (error) {
+            whatsappWindow?.close();
             toast(error instanceof Error ? error.message : "Não foi possível criar o pedido.");
         }
         finally {

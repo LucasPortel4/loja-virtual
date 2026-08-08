@@ -624,12 +624,21 @@ function openCheckout(): void {
   qs<HTMLElement>("#checkout-total").textContent = formatBRL(cart.totalPrice());
   qs<HTMLElement>("#checkout-overlay").classList.add("is-open");
   qs<HTMLElement>("#checkout-modal").classList.add("is-open");
+  qs<HTMLFormElement>("#checkout-form").hidden = false;
+  qs<HTMLElement>("#checkout-success").hidden = true;
   qs<HTMLInputElement>("#checkout-name").focus();
 }
 
 function closeCheckout(): void {
   qs<HTMLElement>("#checkout-overlay").classList.remove("is-open");
   qs<HTMLElement>("#checkout-modal").classList.remove("is-open");
+}
+
+function showCheckoutSuccess(url: string): void {
+  qs<HTMLFormElement>("#checkout-form").hidden = true;
+  const success = qs<HTMLElement>("#checkout-success");
+  qs<HTMLAnchorElement>("#checkout-whatsapp-link").href = url;
+  success.hidden = false;
 }
 
 interface CheckoutResponse {
@@ -647,6 +656,8 @@ function initCheckout(): void {
     const submit = qs<HTMLButtonElement>("#checkout-submit");
     if (!name || !email) return;
 
+    // Abrir a janela dentro do gesto do usuário evita bloqueio de pop-up no celular.
+    const whatsappWindow = window.open("about:blank", "_blank");
     submit.disabled = true;
     submit.textContent = "Criando pedido...";
     try {
@@ -659,10 +670,15 @@ function initCheckout(): void {
       if (!response.ok || !body.whatsappUrl) throw new Error(body.error || "Não foi possível criar o pedido.");
       cart.clear();
       renderCart();
-      closeCheckout();
       toast(`pedido #${body.id} criado. abrindo WhatsApp...`);
-      window.location.assign(body.whatsappUrl);
+      if (whatsappWindow) {
+        whatsappWindow.location.replace(body.whatsappUrl);
+        closeCheckout();
+      } else {
+        showCheckoutSuccess(body.whatsappUrl);
+      }
     } catch (error) {
+      whatsappWindow?.close();
       toast(error instanceof Error ? error.message : "Não foi possível criar o pedido.");
     } finally {
       submit.disabled = false;
