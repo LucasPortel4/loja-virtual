@@ -221,8 +221,8 @@ O catálogo, as avaliações, o login do admin e o upload agora usam funções e
    Editor** e copie a connection string PostgreSQL.
 2. Um **Vercel Blob Store** no mesmo projeto Vercel para as fotos.
 3. As variáveis listadas em [`.env.example`](.env.example) no projeto Vercel:
-   `DATABASE_URL`, `BLOB_READ_WRITE_TOKEN`, `SESSION_SECRET` e
-   `ADMIN_PASSWORD_HASH`. Nunca use a senha em texto puro; o comentário no
+   `DATABASE_URL`, `BLOB_READ_WRITE_TOKEN`, `SESSION_SECRET`,
+   `ADMIN_PASSWORD_HASH` e `WHATSAPP_PHONE`. Nunca use a senha em texto puro; o comentário no
    arquivo de exemplo mostra como gerar o hash bcrypt.
 
 O cookie do painel é `httpOnly`, assinado e expira em 8 horas. As rotas de

@@ -524,17 +524,62 @@ function closeCart() {
     qs("#cart-drawer").classList.remove("is-open");
     qs("#cart-overlay").classList.remove("is-open");
 }
+function openCheckout() {
+    if (cart.totalCount() === 0) {
+        toast("adicione algo antes de finalizar.");
+        return;
+    }
+    closeCart();
+    qs("#checkout-total").textContent = formatBRL(cart.totalPrice());
+    qs("#checkout-overlay").classList.add("is-open");
+    qs("#checkout-modal").classList.add("is-open");
+    qs("#checkout-name").focus();
+}
+function closeCheckout() {
+    qs("#checkout-overlay").classList.remove("is-open");
+    qs("#checkout-modal").classList.remove("is-open");
+}
+function initCheckout() {
+    qs("#checkout-close").addEventListener("click", closeCheckout);
+    qs("#checkout-overlay").addEventListener("click", closeCheckout);
+    qs("#checkout-form").addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const name = qs("#checkout-name").value.trim();
+        const email = qs("#checkout-email").value.trim();
+        const submit = qs("#checkout-submit");
+        if (!name || !email)
+            return;
+        submit.disabled = true;
+        submit.textContent = "Criando pedido...";
+        try {
+            const response = await fetch("/api/orders", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ customerName: name, customerEmail: email, items: cart.getItems() }),
+            });
+            const body = await response.json().catch(() => ({}));
+            if (!response.ok || !body.whatsappUrl)
+                throw new Error(body.error || "Não foi possível criar o pedido.");
+            cart.clear();
+            renderCart();
+            closeCheckout();
+            toast(`pedido #${body.id} criado. abrindo WhatsApp...`);
+            window.location.assign(body.whatsappUrl);
+        }
+        catch (error) {
+            toast(error instanceof Error ? error.message : "Não foi possível criar o pedido.");
+        }
+        finally {
+            submit.disabled = false;
+            submit.textContent = "Ir para o WhatsApp";
+        }
+    });
+}
 function initCartDrawer() {
     qs("#cart-toggle").addEventListener("click", openCart);
     qs("#cart-close").addEventListener("click", closeCart);
     qs("#cart-overlay").addEventListener("click", closeCart);
-    qs("#checkout-btn").addEventListener("click", () => {
-        if (cart.totalCount() === 0) {
-            toast("adicione algo antes de invocar o checkout.");
-            return;
-        }
-        toast("checkout ainda não existe — em breve, com banco de dados de verdade 👻");
-    });
+    qs("#checkout-btn").addEventListener("click", openCheckout);
 }
 /* ---------------------------------------------------------------------- */
 /* Menu mobile                                                              */
@@ -586,6 +631,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderCart();
     initFilters();
     initCartDrawer();
+    initCheckout();
     initMobileMenu();
     initNewsletter();
     initFooterYear();

@@ -615,18 +615,68 @@ function closeCart(): void {
   qs<HTMLElement>("#cart-overlay").classList.remove("is-open");
 }
 
+function openCheckout(): void {
+  if (cart.totalCount() === 0) {
+    toast("adicione algo antes de finalizar.");
+    return;
+  }
+  closeCart();
+  qs<HTMLElement>("#checkout-total").textContent = formatBRL(cart.totalPrice());
+  qs<HTMLElement>("#checkout-overlay").classList.add("is-open");
+  qs<HTMLElement>("#checkout-modal").classList.add("is-open");
+  qs<HTMLInputElement>("#checkout-name").focus();
+}
+
+function closeCheckout(): void {
+  qs<HTMLElement>("#checkout-overlay").classList.remove("is-open");
+  qs<HTMLElement>("#checkout-modal").classList.remove("is-open");
+}
+
+interface CheckoutResponse {
+  id: number;
+  whatsappUrl: string;
+}
+
+function initCheckout(): void {
+  qs<HTMLButtonElement>("#checkout-close").addEventListener("click", closeCheckout);
+  qs<HTMLElement>("#checkout-overlay").addEventListener("click", closeCheckout);
+  qs<HTMLFormElement>("#checkout-form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const name = qs<HTMLInputElement>("#checkout-name").value.trim();
+    const email = qs<HTMLInputElement>("#checkout-email").value.trim();
+    const submit = qs<HTMLButtonElement>("#checkout-submit");
+    if (!name || !email) return;
+
+    submit.disabled = true;
+    submit.textContent = "Criando pedido...";
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ customerName: name, customerEmail: email, items: cart.getItems() }),
+      });
+      const body = await response.json().catch(() => ({})) as Partial<CheckoutResponse> & { error?: string };
+      if (!response.ok || !body.whatsappUrl) throw new Error(body.error || "Não foi possível criar o pedido.");
+      cart.clear();
+      renderCart();
+      closeCheckout();
+      toast(`pedido #${body.id} criado. abrindo WhatsApp...`);
+      window.location.assign(body.whatsappUrl);
+    } catch (error) {
+      toast(error instanceof Error ? error.message : "Não foi possível criar o pedido.");
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Ir para o WhatsApp";
+    }
+  });
+}
+
 function initCartDrawer(): void {
   qs<HTMLButtonElement>("#cart-toggle").addEventListener("click", openCart);
   qs<HTMLButtonElement>("#cart-close").addEventListener("click", closeCart);
   qs<HTMLElement>("#cart-overlay").addEventListener("click", closeCart);
 
-  qs<HTMLButtonElement>("#checkout-btn").addEventListener("click", () => {
-    if (cart.totalCount() === 0) {
-      toast("adicione algo antes de invocar o checkout.");
-      return;
-    }
-    toast("checkout ainda não existe — em breve, com banco de dados de verdade 👻");
-  });
+  qs<HTMLButtonElement>("#checkout-btn").addEventListener("click", openCheckout);
 }
 
 /* ---------------------------------------------------------------------- */
@@ -686,6 +736,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderCart();
   initFilters();
   initCartDrawer();
+  initCheckout();
   initMobileMenu();
   initNewsletter();
   initFooterYear();

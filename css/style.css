@@ -843,6 +843,44 @@ body::before {
 
 .cart-footer .btn-chrome { width: 100%; }
 
+/* Checkout pelo WhatsApp */
+.checkout-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  opacity: 0;
+  pointer-events: none;
+  background: rgba(8, 7, 12, 0.76);
+  backdrop-filter: blur(3px);
+  transition: opacity 0.2s ease;
+}
+.checkout-modal {
+  position: fixed;
+  z-index: 211;
+  top: 50%; left: 50%;
+  width: min(440px, calc(100% - 32px));
+  padding: 30px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -46%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.checkout-overlay.is-open { opacity: 1; pointer-events: auto; }
+.checkout-modal.is-open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.checkout-close { position: absolute; top: 14px; right: 16px; border: 0; background: transparent; color: var(--text-dim); font-size: 1.1rem; }
+.checkout-close:hover { color: var(--chrome-100); }
+.checkout-eyebrow { margin: 0 0 8px; color: var(--accent); font-family: var(--font-tech); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.checkout-modal h2 { margin: 0; font-family: var(--font-gothic); font-size: 1.55rem; }
+.checkout-copy { color: var(--text-dim); font-size: 0.84rem; line-height: 1.55; margin: 12px 0 20px; }
+.checkout-modal .field-label { display: block; margin: 14px 0 6px; }
+.checkout-modal .field-input { width: 100%; }
+.checkout-total-row { display: flex; justify-content: space-between; align-items: center; margin: 24px 0 16px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--font-tech); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.checkout-total-row strong { color: var(--accent); font-size: 1rem; }
+.checkout-modal .btn-chrome { width: 100%; }
+
 /* ---------------------------------------------------------------------- */
 /* Toast                                                                     */
 /* ---------------------------------------------------------------------- */

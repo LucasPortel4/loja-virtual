@@ -191,6 +191,23 @@
     </div>
   </aside>
 
+  <!-- Checkout por WhatsApp -->
+  <div class="checkout-overlay" id="checkout-overlay"></div>
+  <section class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <button class="checkout-close" id="checkout-close" type="button" aria-label="Fechar checkout">✕</button>
+    <p class="checkout-eyebrow">checkout pelo WhatsApp</p>
+    <h2 id="checkout-title">Quase no seu caixão</h2>
+    <p class="checkout-copy">Registre o pedido e continue no WhatsApp para combinar pagamento e entrega.</p>
+    <form id="checkout-form">
+      <label class="field-label" for="checkout-name">Seu nome</label>
+      <input class="field-input" id="checkout-name" name="name" maxlength="120" autocomplete="name" required />
+      <label class="field-label" for="checkout-email">Seu e-mail</label>
+      <input class="field-input" id="checkout-email" name="email" type="email" maxlength="160" autocomplete="email" required />
+      <div class="checkout-total-row"><span>Total do pedido</span><strong id="checkout-total">R$ 0,00</strong></div>
+      <button class="btn-chrome" id="checkout-submit" type="submit">Ir para o WhatsApp</button>
+    </form>
+  </section>
+
   <!-- Detalhe do produto (galeria + tamanho/qtd + avaliações) -->
   <div class="pdp-overlay" id="pdp-overlay"></div>
   <div class="pdp-modal" id="pdp-modal" role="dialog" aria-modal="true"></div>
