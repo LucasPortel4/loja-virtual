@@ -1,0 +1,19 @@
+{
+  "name": "after-heaven-clothes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "After Heaven Clothes — e-commerce Y2K x Gótico. Front-end estático (HTML/CSS/TS), preparado para futura integração com MySQL e deploy na Vercel.",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "admin:hash": "node scripts/create-admin-hash.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^0.27.0",
+    "bcryptjs": "^2.4.3",
+    "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}

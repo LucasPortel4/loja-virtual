@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>After Heaven Clothes — moda Y2K gótica</title>
+<meta name="description" content="After Heaven Clothes — acessórios, roupas e calçados na fronteira entre o Y2K e o gótico." />
+<link rel="icon" href="assets/logo.png" type="image/png" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>✦ FRETE GRÁTIS ACIMA DE R$ 300</span>
+      <span>✝ NOVA LEVA A CADA LUA CHEIA</span>
+      <span>✦ TROCA GRÁTIS EM ATÉ 30 DIAS</span>
+      <span>✝ ENTRE PRO CULTO E GANHE 10% OFF</span>
+      <span>✦ FRETE GRÁTIS ACIMA DE R$ 300</span>
+      <span>✝ NOVA LEVA A CADA LUA CHEIA</span>
+      <span>✦ TROCA GRÁTIS EM ATÉ 30 DIAS</span>
+      <span>✝ ENTRE PRO CULTO E GANHE 10% OFF</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="#top" class="logo">
+      <img src="assets/logo.png" alt="After Heaven Clothes" class="logo-img" />
+      <span class="logo-word">after<span class="chrome-text">heaven</span></span>
+    </a>
+
+    <nav class="site-nav" id="site-nav">
+      <a href="#produtos">Novidades</a>
+      <a href="#produtos">Acessórios</a>
+      <a href="#produtos">Roupas</a>
+      <a href="#produtos">Calçados</a>
+      <a href="#feedbacks">Feedbacks</a>
+      <a href="#manifesto">Sobre</a>
+      <a href="#culto">Culto</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <button class="icon-btn" id="cart-toggle" aria-label="Abrir carrinho">
+        ⛃
+        <span class="cart-badge" id="cart-count-badge"><span id="cart-count">0</span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <p class="hero-eyebrow">coleção inverno digital</p>
+    <h1 class="hero-title">
+      Beleza que <span class="chrome-text">apodrece</span><br />bonito
+    </h1>
+    <p class="hero-sub">Cromo, corrente e renda rasgada. Moda para quem nasceu entre o Y2K e o cemitério.</p>
+    <div class="hero-cta">
+      <a href="#produtos" class="btn-chrome">Ver coleção</a>
+      <a href="#manifesto" class="btn-ghost">Nosso manifesto</a>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section class="section" id="produtos">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-eyebrow">catálogo</p>
+        <h2 class="section-title">Novidades da Cripta</h2>
+      </div>
+
+      <div class="filters">
+        <button class="filter-tab is-active" data-filter="todos" type="button">Tudo</button>
+        <button class="filter-tab" data-filter="acessorios" type="button">Acessórios</button>
+        <button class="filter-tab" data-filter="roupas" type="button">Roupas</button>
+        <button class="filter-tab" data-filter="calcados" type="button">Calçados</button>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- Feedbacks (avaliações de todos os produtos) -->
+  <section class="section section--alt" id="feedbacks">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-eyebrow">comunidade</p>
+        <h2 class="section-title">Feedbacks da Cripta</h2>
+      </div>
+
+      <div class="feedbacks-toolbar">
+        <label for="feedbacks-product-filter" class="field-label">Filtrar por produto</label>
+        <select id="feedbacks-product-filter" class="field-input field-select">
+          <option value="todos">Todos os produtos</option>
+        </select>
+      </div>
+
+      <div class="feedbacks-list" id="feedbacks-list"></div>
+    </div>
+  </section>
+
+  <!-- Manifesto -->
+  <section class="manifesto" id="manifesto">
+    <div class="container manifesto-inner">
+      <div class="manifesto-visual">
+        <img src="assets/logo.png" alt="After Heaven Clothes" class="manifesto-logo" />
+      </div>
+      <div class="manifesto-text">
+        <p class="section-eyebrow">quem somos</p>
+        <h2 class="section-title">Nascidas em 2000, enterradas com estilo</h2>
+        <p class="manifesto-quote">"A gente não segue tendência — a gente exuma."</p>
+        <p class="body-text">After Heaven nasceu da mistura entre os CDs riscados de 2003 e as rendas negras que nunca saíram de moda. Cada peça é pensada pra brilhar sob luz de LED e sobreviver a uma noite de chuva no cemitério.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter" id="culto">
+    <h2 class="newsletter-title">Entre pro <span class="chrome-text">culto</span></h2>
+    <p class="newsletter-sub">Receba primeiro as novas levas, drops secretos e 10% de desconto na primeira invocação.</p>
+    <form class="newsletter-form" id="newsletter-form">
+      <label for="newsletter-email" class="sr-only" style="position:absolute;left:-9999px;">E-mail</label>
+      <input type="email" id="newsletter-email" placeholder="seu@email.com" required />
+      <button class="btn-chrome" type="submit">Invocar</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#top" class="logo">
+            <img src="assets/logo.png" alt="After Heaven Clothes" class="logo-img" />
+            <span class="logo-word">after<span class="chrome-text">heaven</span></span>
+          </a>
+          <p>Moda Y2K gótica para quem vive entre dois séculos.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Loja</h4>
+            <a href="#produtos">Acessórios</a>
+            <a href="#produtos">Roupas</a>
+            <a href="#produtos">Calçados</a>
+          </div>
+          <div class="footer-col">
+            <h4>Ajuda</h4>
+            <a href="#">Trocas e devoluções</a>
+            <a href="#">Envio</a>
+            <a href="#">Contato</a>
+          </div>
+          <div class="footer-col">
+            <h4>Culto</h4>
+            <a href="#culto">Newsletter</a>
+            <a href="https://www.instagram.com/afterheaven.clothes/" target="_blank" rel="noopener">Instagram</a>
+            <a href="#">TikTok</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="webring" aria-hidden="true">
+        <span class="webring-badge">« webring ✝ »</span>
+        <span class="webring-badge">best viewed at 1024x768</span>
+        <span class="webring-badge">100% handmade curses</span>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footer-year"></span> After Heaven Clothes — todos os direitos reservados além-túmulo</span>
+        <span>feito com ✝ e HTML · <a href="admin.html">painel admin</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Carrinho -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrinho de compras">
+    <div class="cart-header">
+      <h2>Seu caixão</h2>
+      <button class="cart-close" id="cart-close" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cart-total">R$ 0,00</span>
+      </div>
+      <button class="btn-chrome" id="checkout-btn" type="button">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <!-- Detalhe do produto (galeria + tamanho/qtd + avaliações) -->
+  <div class="pdp-overlay" id="pdp-overlay"></div>
+  <div class="pdp-modal" id="pdp-modal" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

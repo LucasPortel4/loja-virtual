@@ -1,0 +1,186 @@
+?<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Painel — After Heaven Clothes</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="assets/logo.png" type="image/png" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="admin-body">
+
+  <header class="site-header admin-topbar">
+    <a href="index.html" class="logo">
+      <img src="assets/logo.png" alt="After Heaven Clothes" class="logo-img" />
+      <span class="logo-word">after<span class="chrome-text">heaven</span></span>
+    </a>
+    <div class="admin-topbar-right">
+      <a href="index.html" class="btn-ghost btn-small">Ver loja</a>
+      <button class="btn-ghost btn-small" id="logout-btn" type="button">Sair</button>
+    </div>
+  </header>
+
+  <!-- Login -->
+  <div class="login-wrap" id="admin-login">
+    <form class="login-card" id="login-form">
+      <p class="section-eyebrow">acesso restrito</p>
+      <h1 class="login-title">Painel da <span class="chrome-text">Cripta</span></h1>
+      <p class="login-hint">Digite a senha para gerenciar o catálogo.</p>
+      <label for="login-password" class="field-label">Senha</label>
+      <input type="password" id="login-password" class="field-input" autocomplete="current-password" required />
+      <p class="login-error" id="login-error"></p>
+      <button class="btn-chrome" type="submit">Entrar</button>
+      <p class="login-note">Acesso protegido por sessão segura no servidor.</p>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <main class="admin-main" id="admin-dashboard" style="display:none;">
+    <div class="container">
+
+      <div class="admin-header-row">
+        <div>
+          <p class="section-eyebrow">painel</p>
+          <h1 class="section-title admin-title">Gerenciar catálogo</h1>
+        </div>
+        <button class="btn-chrome" id="new-product-btn" type="button">+ nova peça</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <p class="stat-label">Peças cadastradas</p>
+          <p class="stat-value" id="stat-count">0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Preço médio</p>
+          <p class="stat-value" id="stat-avg">R$ 0,00</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Categoria com mais itens</p>
+          <p class="stat-value" id="stat-top-category">—</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Sem estoque</p>
+          <p class="stat-value" id="stat-out">0</p>
+        </div>
+      </div>
+
+      <div class="table-toolbar">
+        <input type="search" id="table-search" class="field-input" placeholder="buscar por nome..." />
+        <select id="table-category-filter" class="field-input field-select">
+          <option value="todos">Todas as categorias</option>
+          <option value="acessorios">Acessórios</option>
+          <option value="roupas">Roupas</option>
+          <option value="calcados">Calçados</option>
+        </select>
+        <button class="btn-ghost" id="reset-catalog-btn" type="button">Restaurar catálogo padrão</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Peça</th>
+              <th>Categoria</th>
+              <th>Preço</th>
+              <th>Estoque</th>
+              <th>Etiqueta</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal de produto -->
+  <div class="modal-overlay" id="product-modal-overlay"></div>
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-form-title">
+    <form id="product-form">
+      <h2 class="modal-title" id="product-form-title">Nova peça</h2>
+
+      <label for="field-name" class="field-label">Nome</label>
+      <input type="text" id="field-name" class="field-input" placeholder="Ex: Choker Meia-Noite" required />
+
+      <div class="form-row">
+        <div>
+          <label for="field-category" class="field-label">Categoria</label>
+          <select id="field-category" class="field-input field-select">
+            <option value="acessorios">Acessórios</option>
+            <option value="roupas">Roupas</option>
+            <option value="calcados">Calçados</option>
+          </select>
+        </div>
+        <div>
+          <label for="field-price" class="field-label">Preço (R$)</label>
+          <input type="number" id="field-price" class="field-input" step="0.01" min="0" placeholder="89.90" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="field-stock" class="field-label">Quantidade em estoque</label>
+          <input type="number" id="field-stock" class="field-input" min="0" step="1" placeholder="ex: 20" />
+        </div>
+        <div>
+          <label for="field-sizes" class="field-label">Tamanhos disponíveis</label>
+          <input type="text" id="field-sizes" class="field-input" placeholder="P, M, G, GG" />
+        </div>
+      </div>
+      <p class="field-hint field-hint--tight">estoque em branco = não controla quantidade. tamanhos separados por vírgula — funciona pra letras (P, M, G) ou números (36, 37, 38).</p>
+
+      <label for="field-tagline" class="field-label">Descrição curta</label>
+      <input type="text" id="field-tagline" class="field-input" placeholder="Ex: Corrente cromada + pingente de cruz" />
+
+      <label class="field-label">Fotos do produto</label>
+      <div class="images-upload">
+        <div class="images-preview" id="images-preview-wrap">
+          <p class="images-empty">nenhuma foto — a peça usa o ícone</p>
+        </div>
+        <label class="btn-ghost btn-small file-btn" for="field-images">+ adicionar fotos</label>
+        <input type="file" id="field-images" accept="image/*" multiple class="visually-hidden" />
+      </div>
+      <p class="field-hint">até 6 fotos por peça, redimensionadas automaticamente. a primeira vira a foto de capa — pra reordenar, remova e adicione de novo na ordem que quiser. Sem foto, a peça usa o ícone de linha abaixo.</p>
+
+      <div class="form-row">
+        <div>
+          <label for="field-icon" class="field-label">Ícone (reserva, se não tiver foto)</label>
+          <select id="field-icon" class="field-input field-select">
+            <option value="choker">Colar / choker</option>
+            <option value="glasses">Óculos</option>
+            <option value="boot">Bota</option>
+            <option value="tee">Camiseta</option>
+            <option value="ring">Anel</option>
+            <option value="bag">Bolsa</option>
+            <option value="heart">Coração</option>
+            <option value="chain">Corrente</option>
+          </select>
+        </div>
+        <div>
+          <label for="field-badge" class="field-label">Etiqueta</label>
+          <select id="field-badge" class="field-input field-select">
+            <option value="">Nenhuma</option>
+            <option value="novo">Novo</option>
+            <option value="última-leva">Última leva</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" id="product-form-cancel">Cancelar</button>
+        <button type="submit" class="btn-chrome" id="product-form-submit">Adicionar ao catálogo</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

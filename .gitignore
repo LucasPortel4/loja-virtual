@@ -1,0 +1,7 @@
+node_modules/
+.vercel/
+
+# Nunca versione credenciais ou arquivos locais de ambiente.
+.env
+.env.*
+!.env.example
