@@ -3,7 +3,7 @@ CREATE TABLE products (
   id VARCHAR(20) PRIMARY KEY, name VARCHAR(120) NOT NULL,
   category VARCHAR(20) NOT NULL CHECK (category IN ('acessorios','roupas','calcados')),
   price_cents INTEGER NOT NULL CHECK (price_cents > 0),
-  tagline VARCHAR(160) NOT NULL DEFAULT '', icon VARCHAR(30) NOT NULL DEFAULT 'tee',
+  tagline VARCHAR(500) NOT NULL DEFAULT '', icon VARCHAR(30) NOT NULL DEFAULT 'tee',
   badge VARCHAR(20), stock INTEGER CHECK (stock IS NULL OR stock >= 0),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -23,6 +23,15 @@ CREATE TABLE reviews (
   comment TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX reviews_product_created ON reviews (product_id, created_at DESC);
+CREATE TABLE feedbacks (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  title VARCHAR(120) NOT NULL DEFAULT '',
+  caption TEXT NOT NULL DEFAULT '',
+  image_url VARCHAR(500) NOT NULL,
+  product_id VARCHAR(20) REFERENCES products(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX feedbacks_created ON feedbacks (created_at DESC);
 CREATE TABLE orders (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, customer_email VARCHAR(160) NOT NULL,
   total_cents INTEGER NOT NULL CHECK (total_cents >= 0), status VARCHAR(20) NOT NULL DEFAULT 'pendente',

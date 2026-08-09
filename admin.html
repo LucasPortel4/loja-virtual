@@ -94,6 +94,18 @@
         </table>
       </div>
 
+      <section class="admin-feedback-section" aria-labelledby="admin-feedbacks-title">
+        <div class="admin-header-row admin-feedback-header">
+          <div>
+            <p class="section-eyebrow">comunidade</p>
+            <h2 class="section-title admin-title" id="admin-feedbacks-title">Feedbacks visuais</h2>
+          </div>
+          <button class="btn-chrome" id="new-feedback-btn" type="button">+ novo feedback</button>
+        </div>
+        <p class="field-hint">Essas imagens aparecem na seção “Feedbacks reais” da loja. Só o painel admin pode publicar ou remover itens.</p>
+        <div class="admin-feedbacks-grid" id="admin-feedbacks-list"></div>
+      </section>
+
     </div>
   </main>
 
@@ -133,8 +145,9 @@
       </div>
       <p class="field-hint field-hint--tight">estoque em branco = não controla quantidade. tamanhos separados por vírgula — funciona pra letras (P, M, G) ou números (36, 37, 38).</p>
 
-      <label for="field-tagline" class="field-label">Descrição curta</label>
-      <input type="text" id="field-tagline" class="field-input" placeholder="Ex: Corrente cromada + pingente de cruz" />
+      <label for="field-tagline" class="field-label">Descrição</label>
+      <textarea id="field-tagline" class="field-input review-textarea" maxlength="500" placeholder="Ex: Corrente cromada + pingente de cruz"></textarea>
+      <p class="field-hint field-hint--tight">até 500 caracteres. Na vitrine aparece um resumo; ao abrir a peça, a descrição completa é exibida.</p>
 
       <label class="field-label">Fotos do produto</label>
       <div class="images-upload">
@@ -173,6 +186,38 @@
       <div class="modal-footer">
         <button type="button" class="btn-ghost" id="product-form-cancel">Cancelar</button>
         <button type="submit" class="btn-chrome" id="product-form-submit">Adicionar ao catálogo</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal de feedback visual -->
+  <div class="modal-overlay" id="feedback-modal-overlay"></div>
+  <div class="modal feedback-modal" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-form-title">
+    <form id="feedback-form">
+      <h2 class="modal-title" id="feedback-form-title">Novo feedback</h2>
+
+      <label for="feedback-title" class="field-label">Título <span class="field-hint">(opcional)</span></label>
+      <input type="text" id="feedback-title" class="field-input" maxlength="120" placeholder="Ex: chegou perfeito" />
+
+      <label for="feedback-product" class="field-label">Produto relacionado <span class="field-hint">(opcional)</span></label>
+      <select id="feedback-product" class="field-input field-select">
+        <option value="">Sem produto específico</option>
+      </select>
+
+      <label for="feedback-caption" class="field-label">Legenda <span class="field-hint">(opcional)</span></label>
+      <textarea id="feedback-caption" class="field-input review-textarea" maxlength="2000" placeholder="Ex: foto enviada pela cliente após receber a peça."></textarea>
+
+      <label class="field-label">Imagem do feedback</label>
+      <div class="feedback-upload-preview" id="feedback-image-preview">
+        <p class="images-empty">nenhuma imagem enviada</p>
+      </div>
+      <label class="btn-ghost btn-small file-btn" for="feedback-image">+ enviar imagem</label>
+      <input type="file" id="feedback-image" accept="image/*" class="visually-hidden" />
+      <p class="field-hint">A imagem é enviada ao bucket da loja e só a URL é salva no banco.</p>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" id="feedback-form-cancel">Cancelar</button>
+        <button type="submit" class="btn-chrome" id="feedback-form-submit">Publicar feedback</button>
       </div>
     </form>
   </div>

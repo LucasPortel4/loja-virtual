@@ -48,6 +48,29 @@ interface Review {
   createdAt: string; // ISO date
 }
 
+/** Imagem/relato publicado manualmente pelo painel administrativo. */
+interface ShowcaseFeedback {
+  id: string;
+  title: string;
+  caption: string;
+  imageUrl: string;
+  productId?: string;
+  productName?: string;
+  createdAt: string;
+}
+
+/** Escapes text before it is inserted into an HTML template. */
+function escapeHtml(value: string): string {
+  const entities: Record<string, string> = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  };
+  return value.replace(/[&<>"']/g, (character) => entities[character]);
+}
+
 const DEFAULT_PRODUCTS: Product[] = [
   {
     id: "p01",
@@ -237,6 +260,20 @@ async function saveReviews(reviews: Review[]): Promise<void> {
       body: JSON.stringify(review),
     })
   ));
+}
+
+async function loadShowcaseFeedbacks(): Promise<ShowcaseFeedback[]> {
+  return api<ShowcaseFeedback[]>("/api/feedbacks");
+}
+
+async function createShowcaseFeedback(feedback: Omit<ShowcaseFeedback, "id" | "createdAt" | "productName">): Promise<ShowcaseFeedback> {
+  return api<ShowcaseFeedback>("/api/feedbacks", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(feedback),
+  });
+}
+
+async function deleteShowcaseFeedback(id: string): Promise<void> {
+  return api<void>(`/api/feedbacks/${encodeURIComponent(String(id))}`, { method: "DELETE" });
 }
 
 async function uploadProductImage(file: File): Promise<string> {

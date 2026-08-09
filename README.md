@@ -59,9 +59,10 @@ back-end nenhum.
   avaliações — estilo Mercado Livre/Shopee
 - **Avaliações**: qualquer visitante pode deixar nota (1 a 5 estrelas) e
   comentário; a média aparece tanto no card da vitrine quanto no detalhe
-- **Aba "Feedbacks" na navbar**: lista todas as avaliações da loja num só
-  lugar, com o produto de cada uma (filtrável por produto) — clicar no
-  nome do produto abre a página de detalhe dele
+- **Feedbacks reais**: galeria separada de fotos/relatos publicados somente
+  pelo painel administrativo
+- **Avaliações**: ficam em uma seção própria, filtrável por produto, além de
+  continuarem no detalhe de cada peça
 - Carrinho lateral (drawer) com quantidade, tamanho, remoção e total,
   persistido em `localStorage`
 - Newsletter (só front-end, sem envio real ainda)
@@ -80,8 +81,8 @@ Acesse pelo link discreto no rodapé da loja ("painel admin") ou direto por
 - A senha do painel é configurada apenas no ambiente do servidor, por meio de
   `ADMIN_PASSWORD_HASH`; ela não existe no código enviado ao navegador.
 - Permite: cadastrar peça nova, editar nome/categoria/preço/estoque/
-  tamanhos/descrição/fotos/ícone/etiqueta, excluir peça, buscar/filtrar a
-  tabela e restaurar o catálogo padrão de 8 produtos.
+  tamanhos/descrição (até 500 caracteres)/fotos/ícone/etiqueta, excluir peça,
+  buscar/filtrar a tabela e restaurar o catálogo padrão de 8 produtos.
 - O catálogo editado no admin é o mesmo que a loja lê, pois ambos consultam a
   API e o banco PostgreSQL.
 
@@ -119,7 +120,16 @@ O upload aceita imagens de até 5 MB e o endpoint exige uma sessão de admin.
 ### Avaliações
 
 As avaliações são armazenadas na tabela `reviews` e qualquer visitante pode
-enviar uma avaliação sem login. O admin ainda não tem tela de moderação.
+enviar uma avaliação sem login. Elas aparecem separadas da galeria de
+Feedbacks reais.
+
+### Feedbacks visuais
+
+No painel, em **Feedbacks visuais**, clique em **+ novo feedback**, envie uma
+imagem e, se quiser, associe uma peça e escreva título/legenda. Só uma sessão
+de administrador pode publicar ou remover essas imagens. Elas são enviadas ao
+mesmo Vercel Blob usado pelas fotos dos produtos e aparecem na seção
+**Feedbacks reais** da loja.
 
 O login do admin é validado no servidor e cria um cookie `httpOnly` assinado.
 O navegador nunca recebe a senha, hash ou segredo de sessão.
@@ -218,7 +228,10 @@ O catálogo, as avaliações, o login do admin e o upload agora usam funções e
 `/api`, compatíveis com Vercel. Antes do primeiro deploy, crie/conecte:
 
 1. Um projeto Supabase, execute [`db/schema.sql`](db/schema.sql) no **SQL
-   Editor** e copie a connection string PostgreSQL.
+   Editor** e copie a connection string PostgreSQL. Se o banco já existia,
+   execute também, uma única vez e nesta ordem,
+   [`003_admin_feedbacks.sql`](db/migrations/003_admin_feedbacks.sql) e
+   [`004_product_description_500.sql`](db/migrations/004_product_description_500.sql).
 2. Um **Vercel Blob Store** no mesmo projeto Vercel para as fotos.
 3. As variáveis listadas em [`.env.example`](.env.example) no projeto Vercel:
    `DATABASE_URL`, `BLOB_READ_WRITE_TOKEN`, `SESSION_SECRET`,
@@ -227,7 +240,8 @@ O catálogo, as avaliações, o login do admin e o upload agora usam funções e
 
 O cookie do painel é `httpOnly`, assinado e expira em 8 horas. As rotas de
 criação, edição, exclusão e upload o validam no servidor. O carrinho continua
-em `localStorage`, pois ainda não existe checkout nesta versão.
+em `localStorage`, e a finalização cria o pedido no servidor antes de abrir o
+WhatsApp.
 
 - Se a API for em Next.js/Node, a Vercel detecta e builda automaticamente.
 - Se continuar como HTML/CSS/TS estático (sem API própria ainda), a Vercel

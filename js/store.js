@@ -10,6 +10,17 @@ const CATEGORY_LABELS = {
     roupas: "Roupas",
     calcados: "Calçados",
 };
+/** Escapes text before it is inserted into an HTML template. */
+function escapeHtml(value) {
+    const entities = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+    };
+    return value.replace(/[&<>"']/g, (character) => entities[character]);
+}
 const DEFAULT_PRODUCTS = [
     {
         id: "p01",
@@ -180,6 +191,17 @@ async function saveReviews(reviews) {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(review),
     })));
+}
+async function loadShowcaseFeedbacks() {
+    return api("/api/feedbacks");
+}
+async function createShowcaseFeedback(feedback) {
+    return api("/api/feedbacks", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(feedback),
+    });
+}
+async function deleteShowcaseFeedback(id) {
+    return api(`/api/feedbacks/${encodeURIComponent(String(id))}`, { method: "DELETE" });
 }
 async function uploadProductImage(file) {
     const response = await fetch("/api/upload", {

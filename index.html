@@ -11,7 +11,7 @@
 <body>
 
   <!-- Marquee -->
-  <div class="marquee" aria-hidden="true">
+  <div class="marquee" aria-hidden="true" hidden>
     <div class="marquee-track">
       <span>✦ FRETE GRÁTIS ACIMA DE R$ 300</span>
       <span>✝ NOVA LEVA A CADA LUA CHEIA</span>
@@ -32,13 +32,10 @@
     </a>
 
     <nav class="site-nav" id="site-nav">
-      <a href="#produtos">Novidades</a>
-      <a href="#produtos">Acessórios</a>
-      <a href="#produtos">Roupas</a>
-      <a href="#produtos">Calçados</a>
+      <a href="#produtos">Catálogo</a>
       <a href="#feedbacks">Feedbacks</a>
+      <a href="#avaliacoes">Avaliações</a>
       <a href="#manifesto">Sobre</a>
-      <a href="#culto">Culto</a>
     </nav>
 
     <div class="header-actions">
@@ -83,22 +80,31 @@
     </div>
   </section>
 
-  <!-- Feedbacks (avaliações de todos os produtos) -->
+  <!-- Feedbacks visuais, publicados somente pelo admin -->
   <section class="section section--alt" id="feedbacks">
     <div class="container">
       <div class="section-head">
-        <p class="section-eyebrow">comunidade</p>
-        <h2 class="section-title">Feedbacks da Cripta</h2>
+        <p class="section-eyebrow">da comunidade</p>
+        <h2 class="section-title">Feedbacks reais</h2>
       </div>
+      <div class="feedback-gallery" id="feedbacks-list"></div>
+    </div>
+  </section>
 
+  <!-- Avaliações textuais deixadas pelos visitantes -->
+  <section class="section" id="avaliacoes">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-eyebrow">avaliações</p>
+        <h2 class="section-title">O que dizem</h2>
+      </div>
       <div class="feedbacks-toolbar">
-        <label for="feedbacks-product-filter" class="field-label">Filtrar por produto</label>
-        <select id="feedbacks-product-filter" class="field-input field-select">
+        <label for="reviews-product-filter" class="field-label">Filtrar por produto</label>
+        <select id="reviews-product-filter" class="field-input field-select">
           <option value="todos">Todos os produtos</option>
         </select>
       </div>
-
-      <div class="feedbacks-list" id="feedbacks-list"></div>
+      <div class="reviews-list" id="reviews-list"></div>
     </div>
   </section>
 

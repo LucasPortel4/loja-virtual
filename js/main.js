@@ -10,6 +10,7 @@
 /** Catálogo e avaliações carregados do armazenamento compartilhado. */
 let PRODUCTS = [];
 let REVIEWS = [];
+let FEEDBACKS = [];
 function findProduct(id) {
     const p = getProductById(PRODUCTS, id);
     if (!p)
@@ -111,7 +112,7 @@ function renderProducts() {
         <div class="card-body">
           <h3 class="card-title">${p.name}</h3>
           ${ratingHtml}
-          <p class="card-tagline">${p.tagline}</p>
+          <p class="card-tagline">${escapeHtml(p.tagline)}</p>
           <div class="card-footer">
             <span class="card-price">${formatBRL(p.price)}</span>
             <button class="btn-chrome btn-add" data-id="${p.id}" type="button" ${outOfStock ? "disabled" : ""}>
@@ -235,7 +236,7 @@ function renderProductDetailMarkup(product, reviews) {
         <h2 class="pdp-title">${product.name}</h2>
         <div class="pdp-rating-summary" id="pdp-rating-summary">${renderRatingSummaryMarkup(reviews)}</div>
         <p class="pdp-price">${formatBRL(product.price)}</p>
-        <p class="pdp-tagline">${product.tagline}</p>
+        <p class="pdp-tagline">${escapeHtml(product.tagline)}</p>
         ${stockLabel}
         ${sizesHtml}
         <div class="pdp-qty">
@@ -386,7 +387,7 @@ function wireProductDetailEvents(product) {
         selectedRating = 0;
         ratingButtons.forEach((b) => b.classList.remove("is-active"));
         renderProducts();
-        renderFeedbacksList();
+        renderReviewsList();
     });
 }
 function initProductDetailModal() {
@@ -397,27 +398,43 @@ function initProductDetailModal() {
     });
 }
 /* ---------------------------------------------------------------------- */
-/* Feedbacks: todas as avaliações da loja, com o produto de cada uma       */
+/* Feedbacks visuais do admin + avaliações textuais dos visitantes          */
 /* ---------------------------------------------------------------------- */
-let feedbackProductFilter = "todos";
+let reviewProductFilter = "todos";
 function getAllReviewsSorted() {
     return [...REVIEWS].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
-function renderFeedbackFilterOptions() {
-    const select = qs("#feedbacks-product-filter");
-    const currentValue = select.value || feedbackProductFilter;
+function renderReviewFilterOptions() {
+    const select = qs("#reviews-product-filter");
+    const currentValue = select.value || reviewProductFilter;
     const options = [`<option value="todos">Todos os produtos</option>`].concat(PRODUCTS.map((p) => `<option value="${p.id}">${p.name}</option>`));
     select.innerHTML = options.join("");
     // mantém o produto selecionado se ele ainda existir no catálogo
     const stillExists = PRODUCTS.some((p) => p.id === currentValue) || currentValue === "todos";
     select.value = stillExists ? currentValue : "todos";
-    feedbackProductFilter = select.value;
+    reviewProductFilter = select.value;
 }
 function renderFeedbacksList() {
     const list = qs("#feedbacks-list");
-    const all = getAllReviewsSorted().filter((r) => feedbackProductFilter === "todos" || r.productId === feedbackProductFilter);
+    if (FEEDBACKS.length === 0) {
+        list.innerHTML = `<p class="feedbacks-empty">os próximos feedbacks da comunidade vão aparecer aqui.</p>`;
+        return;
+    }
+    list.innerHTML = FEEDBACKS.map((feedback) => `
+    <article class="feedback-gallery-card">
+      <img src="${feedback.imageUrl}" alt="${escapeHtml(feedback.title || "Feedback de cliente")}" loading="lazy" />
+      <div class="feedback-gallery-copy">
+        ${feedback.title ? `<h3>${escapeHtml(feedback.title)}</h3>` : ""}
+        ${feedback.caption ? `<p>${escapeHtml(feedback.caption)}</p>` : ""}
+        ${feedback.productName ? `<span>${escapeHtml(feedback.productName)}</span>` : ""}
+      </div>
+    </article>`).join("");
+}
+function renderReviewsList() {
+    const list = qs("#reviews-list");
+    const all = getAllReviewsSorted().filter((r) => reviewProductFilter === "todos" || r.productId === reviewProductFilter);
     if (all.length === 0) {
-        const scoped = feedbackProductFilter !== "todos" ? " pra esse produto" : "";
+        const scoped = reviewProductFilter !== "todos" ? " pra esse produto" : "";
         list.innerHTML = `<p class="feedbacks-empty">ainda não tem avaliações${scoped}. volta mais tarde 🖤</p>`;
         return;
     }
@@ -454,11 +471,12 @@ function renderFeedbacksList() {
     });
 }
 function initFeedbacksPage() {
-    renderFeedbackFilterOptions();
+    renderReviewFilterOptions();
     renderFeedbacksList();
-    qs("#feedbacks-product-filter").addEventListener("change", (ev) => {
-        feedbackProductFilter = ev.target.value;
-        renderFeedbacksList();
+    renderReviewsList();
+    qs("#reviews-product-filter").addEventListener("change", (ev) => {
+        reviewProductFilter = ev.target.value;
+        renderReviewsList();
     });
 }
 /* ---------------------------------------------------------------------- */
@@ -639,6 +657,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
         PRODUCTS = await loadProducts();
         REVIEWS = await loadReviews();
+        FEEDBACKS = await loadShowcaseFeedbacks();
     }
     catch (error) {
         toast(error instanceof Error ? error.message : "Não foi possível carregar o catálogo.");

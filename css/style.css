@@ -1766,3 +1766,199 @@ body::before {
   color: var(--text-dim);
   padding: 40px 0;
 }
+
+/* ==========================================================================
+   Refinamento minimalista + galeria de feedbacks
+   ========================================================================== */
+
+/* A antiga faixa promocional foi removida da experiência visual. */
+.marquee { display: none; }
+
+body { background: var(--void); }
+body::before,
+.hero-glow { display: none; }
+
+.site-header {
+  padding: 14px 24px;
+  background: rgba(8, 7, 12, 0.98);
+  backdrop-filter: none;
+}
+
+.site-nav { gap: 20px; }
+
+.hero { padding: 72px 24px 60px; }
+.hero-title { font-size: clamp(3rem, 8vw, 5.5rem); }
+.hero-cta { margin-top: 30px; }
+
+.btn-chrome {
+  background: var(--chrome-100);
+  box-shadow: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-chrome:hover {
+  transform: none;
+  background: var(--chrome-300);
+  box-shadow: none;
+}
+
+.section { padding: 64px 24px; }
+.section-head { margin-bottom: 32px; }
+.filters { margin-bottom: 32px; }
+.product-grid { gap: 16px; }
+
+.card {
+  background: var(--panel);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card::before { display: none; }
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: none;
+  border-color: var(--accent-dim);
+}
+
+.card-art { background: var(--void); }
+.card-tagline {
+  display: -webkit-box;
+  min-height: 2.4em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.pdp-tagline { white-space: pre-line; }
+
+.section--alt {
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.feedback-gallery,
+.reviews-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.feedback-gallery-card {
+  overflow: hidden;
+  background: var(--void);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.feedback-gallery-card > img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+
+.feedback-gallery-copy { padding: 14px 16px 16px; }
+.feedback-gallery-copy h3 {
+  margin: 0 0 5px;
+  color: var(--chrome-100);
+  font-family: var(--font-gothic);
+  font-size: 0.94rem;
+}
+.feedback-gallery-copy p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.feedback-gallery-copy span {
+  display: block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-family: var(--font-tech);
+  font-size: 0.57rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.reviews-list .feedback-card { background: var(--panel); }
+
+.admin-feedback-section {
+  margin-top: 62px;
+  padding-top: 38px;
+  border-top: 1px solid var(--line);
+}
+
+.admin-feedback-header { margin-bottom: 14px; }
+.admin-feedbacks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.admin-feedback-card {
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.admin-feedback-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-feedback-card-copy { padding: 13px; }
+.admin-feedback-card-copy h3 {
+  margin: 0 0 5px;
+  font-family: var(--font-gothic);
+  font-size: 0.9rem;
+  color: var(--chrome-100);
+}
+.admin-feedback-card-copy p {
+  margin: 0 0 10px;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.admin-feedback-card-copy span {
+  display: block;
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-family: var(--font-tech);
+  font-size: 0.55rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.feedback-upload-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--void);
+}
+
+.feedback-upload-preview > img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+}
+
+.feedback-upload-preview .images-empty { margin: 0; }
+
+@media (max-width: 720px) {
+  .site-header { padding: 12px 16px; }
+  .hero { padding: 58px 20px 52px; }
+  .section { padding: 52px 20px; }
+  .feedback-gallery,
+  .reviews-list { grid-template-columns: 1fr; }
+}

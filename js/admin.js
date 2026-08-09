@@ -9,9 +9,11 @@
    administrativo é armazenado ou comparado no navegador.
    ========================================================================== */
 let adminProducts = [];
+let adminFeedbacks = [];
 let editingId = null;
 /** URLs das fotos já enviadas ao bucket; a primeira é a capa. */
 let currentImages = [];
+let feedbackImageUrl = null;
 /* ---------------------------------------------------------------------- */
 /* Autenticação (demo, client-side)                                        */
 /* ---------------------------------------------------------------------- */
@@ -24,12 +26,24 @@ function showDashboard() {
     qs("#admin-dashboard").style.display = "block";
     renderTable();
     renderStats();
+    renderAdminFeedbacks();
 }
 function showLogin(message) {
     qs("#admin-login").style.display = "flex";
     qs("#admin-dashboard").style.display = "none";
     const error = qs("#login-error");
     error.textContent = message ?? "";
+}
+async function loadAdminData() {
+    adminProducts = await loadProducts();
+    try {
+        adminFeedbacks = await loadShowcaseFeedbacks();
+    }
+    catch {
+        // Keep the product manager usable until the feedback migration is run.
+        adminFeedbacks = [];
+        toast("Execute a migração de feedbacks no Supabase para ativar essa galeria.");
+    }
 }
 function initLogin() {
     const form = qs("#login-form");
@@ -43,7 +57,7 @@ function initLogin() {
         if (response.ok) {
             input.value = "";
             try {
-                adminProducts = await loadProducts();
+                await loadAdminData();
                 showDashboard();
             }
             catch (error) {
@@ -123,7 +137,7 @@ function renderTable() {
         <td><div class="table-icon">${productMedia(p, `admin-${p.id}`)}</div></td>
         <td>
           <p class="table-name">${p.name}</p>
-          <p class="table-tagline">${p.tagline}</p>
+          <p class="table-tagline">${escapeHtml(p.tagline)}</p>
           ${sizesChips}
         </td>
         <td>${CATEGORY_LABELS[p.category]}</td>
@@ -209,6 +223,149 @@ function initImageUpload() {
         if (input.files && input.files.length > 0) {
             void handleImageFiles(input.files);
         }
+        input.value = "";
+    });
+}
+/* ---------------------------------------------------------------------- */
+/* Feedbacks visuais (publicados somente pelo admin)                     */
+/* ---------------------------------------------------------------------- */
+function renderFeedbackProductOptions() {
+    const select = qs("#feedback-product");
+    select.innerHTML = [
+        `<option value="">Sem produto específico</option>`,
+        ...adminProducts.map((product) => `<option value="${escapeHtml(product.id)}">${escapeHtml(product.name)}</option>`),
+    ].join("");
+}
+function updateFeedbackImagePreview() {
+    const preview = qs("#feedback-image-preview");
+    if (!feedbackImageUrl) {
+        preview.innerHTML = `<p class="images-empty">nenhuma imagem enviada</p>`;
+        return;
+    }
+    preview.innerHTML = `
+    <img src="${feedbackImageUrl}" alt="Prévia do feedback" />
+    <button type="button" class="image-thumb-remove" id="feedback-image-remove" aria-label="Remover imagem">×</button>`;
+    qs("#feedback-image-remove").addEventListener("click", () => {
+        feedbackImageUrl = null;
+        updateFeedbackImagePreview();
+    });
+}
+function renderAdminFeedbacks() {
+    const list = qs("#admin-feedbacks-list");
+    if (adminFeedbacks.length === 0) {
+        list.innerHTML = `<p class="feedbacks-empty">nenhum feedback visual publicado ainda.</p>`;
+        return;
+    }
+    list.innerHTML = adminFeedbacks.map((feedback) => {
+        const product = feedback.productName || (feedback.productId
+            ? getProductById(adminProducts, feedback.productId)?.name
+            : "");
+        return `
+      <article class="admin-feedback-card">
+        <img src="${feedback.imageUrl}" alt="${escapeHtml(feedback.title || "Feedback de cliente")}" loading="lazy" />
+        <div class="admin-feedback-card-copy">
+          ${feedback.title ? `<h3>${escapeHtml(feedback.title)}</h3>` : ""}
+          ${feedback.caption ? `<p>${escapeHtml(feedback.caption)}</p>` : ""}
+          ${product ? `<span>${escapeHtml(product)}</span>` : ""}
+          <button class="btn-danger btn-small" type="button" data-feedback-id="${feedback.id}">remover</button>
+        </div>
+      </article>`;
+    }).join("");
+    list.querySelectorAll("[data-feedback-id]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const id = button.dataset.feedbackId;
+            if (id)
+                void deleteAdminFeedback(id);
+        });
+    });
+}
+function openFeedbackForm() {
+    feedbackImageUrl = null;
+    qs("#feedback-form").reset();
+    renderFeedbackProductOptions();
+    updateFeedbackImagePreview();
+    qs("#feedback-modal-overlay").classList.add("is-open");
+    qs("#feedback-modal").classList.add("is-open");
+    qs("#feedback-title").focus();
+}
+function closeFeedbackForm() {
+    qs("#feedback-modal-overlay").classList.remove("is-open");
+    qs("#feedback-modal").classList.remove("is-open");
+    feedbackImageUrl = null;
+}
+async function handleFeedbackImage(file) {
+    if (!file.type.startsWith("image/")) {
+        toast("escolha um arquivo de imagem.");
+        return;
+    }
+    const submit = qs("#feedback-form-submit");
+    submit.disabled = true;
+    submit.textContent = "Enviando imagem...";
+    try {
+        feedbackImageUrl = await uploadProductImage(file);
+        updateFeedbackImagePreview();
+    }
+    catch (error) {
+        toast(error instanceof Error ? error.message : "a imagem não pôde ser enviada.");
+    }
+    finally {
+        submit.disabled = false;
+        submit.textContent = "Publicar feedback";
+    }
+}
+async function handleFeedbackSubmit(event) {
+    event.preventDefault();
+    if (!feedbackImageUrl) {
+        toast("envie uma imagem antes de publicar o feedback.");
+        return;
+    }
+    const submit = qs("#feedback-form-submit");
+    submit.disabled = true;
+    try {
+        await createShowcaseFeedback({
+            title: qs("#feedback-title").value.trim(),
+            caption: qs("#feedback-caption").value.trim(),
+            imageUrl: feedbackImageUrl,
+            productId: qs("#feedback-product").value || undefined,
+        });
+        adminFeedbacks = await loadShowcaseFeedbacks();
+        closeFeedbackForm();
+        renderAdminFeedbacks();
+        toast("feedback publicado na loja.");
+    }
+    catch (error) {
+        toast(error instanceof Error ? error.message : "não foi possível publicar o feedback.");
+    }
+    finally {
+        submit.disabled = false;
+    }
+}
+async function deleteAdminFeedback(id) {
+    const feedback = adminFeedbacks.find((item) => item.id === id);
+    if (!feedback)
+        return;
+    if (!window.confirm("Remover este feedback da loja?"))
+        return;
+    try {
+        await deleteShowcaseFeedback(id);
+        adminFeedbacks = adminFeedbacks.filter((item) => item.id !== id);
+        renderAdminFeedbacks();
+        toast("feedback removido da loja.");
+    }
+    catch (error) {
+        toast(error instanceof Error ? error.message : "não foi possível remover o feedback.");
+    }
+}
+function initFeedbackManager() {
+    qs("#new-feedback-btn").addEventListener("click", openFeedbackForm);
+    qs("#feedback-form-cancel").addEventListener("click", closeFeedbackForm);
+    qs("#feedback-modal-overlay").addEventListener("click", closeFeedbackForm);
+    qs("#feedback-form").addEventListener("submit", handleFeedbackSubmit);
+    const input = qs("#feedback-image");
+    input.addEventListener("change", () => {
+        const file = input.files?.[0];
+        if (file)
+            void handleFeedbackImage(file);
         input.value = "";
     });
 }
@@ -374,10 +531,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     initTableFilters();
     initProductForm();
     initImageUpload();
+    initFeedbackManager();
     initResetButton();
     if (await isAuthenticated()) {
         try {
-            adminProducts = await loadProducts();
+            await loadAdminData();
             showDashboard();
         }
         catch (error) {
