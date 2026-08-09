@@ -1836,7 +1836,6 @@ body::before,
   border-bottom: 1px solid var(--line);
 }
 
-.feedback-gallery,
 .reviews-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -1845,7 +1844,30 @@ body::before,
   margin: 0 auto;
 }
 
+.feedback-gallery {
+  display: flex;
+  gap: 14px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 2px 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--accent-dim) var(--void);
+  scrollbar-width: thin;
+}
+
+.feedback-gallery::-webkit-scrollbar { height: 7px; }
+.feedback-gallery::-webkit-scrollbar-track { background: var(--void); }
+.feedback-gallery::-webkit-scrollbar-thumb {
+  background: var(--accent-dim);
+  border-radius: 999px;
+}
+.feedback-gallery::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
 .feedback-gallery-card {
+  flex: 0 0 245px;
+  scroll-snap-align: start;
   overflow: hidden;
   background: var(--void);
   border: 1px solid var(--line);
@@ -1854,7 +1876,7 @@ body::before,
 
 .feedback-gallery-card > img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   object-fit: cover;
   border-bottom: 1px solid var(--line);
 }
@@ -1883,6 +1905,7 @@ body::before,
 }
 
 .reviews-list .feedback-card { background: var(--panel); }
+.feedback-gallery .feedbacks-empty { flex: 0 0 100%; }
 
 .admin-feedback-section {
   margin-top: 62px;
@@ -1959,6 +1982,10 @@ body::before,
   .site-header { padding: 12px 16px; }
   .hero { padding: 58px 20px 52px; }
   .section { padding: 52px 20px; }
-  .feedback-gallery,
+  .feedback-gallery {
+    margin-right: -20px;
+    padding-right: 20px;
+  }
+  .feedback-gallery-card { flex-basis: min(76vw, 270px); }
   .reviews-list { grid-template-columns: 1fr; }
 }
