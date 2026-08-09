@@ -1915,12 +1915,26 @@ body::before,
 
 .admin-feedback-header { margin-bottom: 14px; }
 .admin-feedbacks-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  display: flex;
   gap: 14px;
+  padding: 2px 2px 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--accent-dim) var(--void);
+  scrollbar-width: thin;
+}
+
+.admin-feedbacks-grid::-webkit-scrollbar { height: 7px; }
+.admin-feedbacks-grid::-webkit-scrollbar-track { background: var(--void); }
+.admin-feedbacks-grid::-webkit-scrollbar-thumb {
+  background: var(--accent-dim);
+  border-radius: 999px;
 }
 
 .admin-feedback-card {
+  flex: 0 0 245px;
+  scroll-snap-align: start;
   overflow: hidden;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -1930,7 +1944,7 @@ body::before,
 .admin-feedback-card > img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   object-fit: cover;
   border-bottom: 1px solid var(--line);
 }
@@ -1977,6 +1991,7 @@ body::before,
 }
 
 .feedback-upload-preview .images-empty { margin: 0; }
+.admin-feedbacks-grid .feedbacks-empty { flex: 0 0 100%; }
 
 @media (max-width: 720px) {
   .site-header { padding: 12px 16px; }
@@ -1987,5 +2002,6 @@ body::before,
     padding-right: 20px;
   }
   .feedback-gallery-card { flex-basis: min(76vw, 270px); }
+  .admin-feedback-card { flex-basis: min(76vw, 270px); }
   .reviews-list { grid-template-columns: 1fr; }
 }
