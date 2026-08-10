@@ -1644,14 +1644,6 @@ body::before {
   border-bottom: 1px solid var(--line);
 }
 
-.feedbacks-toolbar {
-  max-width: 320px;
-  margin: 0 auto 36px;
-  text-align: left;
-}
-
-.feedbacks-toolbar .field-input { margin-bottom: 0; }
-
 .feedbacks-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -1812,37 +1804,51 @@ body::before,
   border-bottom: 1px solid var(--line);
 }
 
-.reviews-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 16px;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
+.reviews-list,
 .feedback-gallery {
   display: flex;
-  gap: 14px;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 2px 12px;
+  gap: 16px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 2px 2px 16px;
   overflow-x: auto;
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
   scrollbar-color: var(--accent-dim) var(--void);
   scrollbar-width: thin;
 }
 
+.reviews-list::-webkit-scrollbar,
 .feedback-gallery::-webkit-scrollbar { height: 7px; }
+
+.reviews-list::-webkit-scrollbar-track,
 .feedback-gallery::-webkit-scrollbar-track { background: var(--void); }
+
+.reviews-list::-webkit-scrollbar-thumb,
 .feedback-gallery::-webkit-scrollbar-thumb {
   background: var(--accent-dim);
   border-radius: 999px;
 }
+
+.reviews-list::-webkit-scrollbar-thumb:hover,
 .feedback-gallery::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
+.reviews-list:focus-visible,
+.feedback-gallery:focus-visible {
+  outline-offset: 4px;
+}
+
+.reviews-list .feedback-card {
+  flex: 0 0 clamp(300px, 30vw, 480px);
+  scroll-snap-align: start;
+  background: var(--panel);
+}
+
 .feedback-gallery-card {
-  flex: 0 0 245px;
+  flex: 0 0 clamp(245px, 22vw, 340px);
   scroll-snap-align: start;
   overflow: hidden;
   background: var(--void);
@@ -1880,7 +1886,7 @@ body::before,
   text-transform: uppercase;
 }
 
-.reviews-list .feedback-card { background: var(--panel); }
+.reviews-list .feedbacks-empty,
 .feedback-gallery .feedbacks-empty { flex: 0 0 100%; }
 
 .admin-feedback-section {
@@ -1973,13 +1979,14 @@ body::before,
   .site-header { padding: 12px 16px; }
   .hero { padding: 58px 20px 52px; }
   .section { padding: 52px 0; }
+  .reviews-list,
   .feedback-gallery {
-    margin-right: -20px;
-    padding-right: 20px;
+    margin-right: -16px;
+    padding-right: 16px;
   }
+  .reviews-list .feedback-card { flex-basis: min(86vw, 360px); }
   .feedback-gallery-card { flex-basis: min(76vw, 270px); }
   .admin-feedback-card { flex-basis: min(76vw, 270px); }
-  .reviews-list { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 1100px) {

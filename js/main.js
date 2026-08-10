@@ -400,19 +400,8 @@ function initProductDetailModal() {
 /* ---------------------------------------------------------------------- */
 /* Feedbacks visuais do admin + avaliações textuais dos visitantes          */
 /* ---------------------------------------------------------------------- */
-let reviewProductFilter = "todos";
 function getAllReviewsSorted() {
     return [...REVIEWS].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-}
-function renderReviewFilterOptions() {
-    const select = qs("#reviews-product-filter");
-    const currentValue = select.value || reviewProductFilter;
-    const options = [`<option value="todos">Todos os produtos</option>`].concat(PRODUCTS.map((p) => `<option value="${p.id}">${p.name}</option>`));
-    select.innerHTML = options.join("");
-    // mantém o produto selecionado se ele ainda existir no catálogo
-    const stillExists = PRODUCTS.some((p) => p.id === currentValue) || currentValue === "todos";
-    select.value = stillExists ? currentValue : "todos";
-    reviewProductFilter = select.value;
 }
 function renderFeedbacksList() {
     const list = qs("#feedbacks-list");
@@ -432,10 +421,9 @@ function renderFeedbacksList() {
 }
 function renderReviewsList() {
     const list = qs("#reviews-list");
-    const all = getAllReviewsSorted().filter((r) => reviewProductFilter === "todos" || r.productId === reviewProductFilter);
+    const all = getAllReviewsSorted();
     if (all.length === 0) {
-        const scoped = reviewProductFilter !== "todos" ? " pra esse produto" : "";
-        list.innerHTML = `<p class="feedbacks-empty">ainda não tem avaliações${scoped}. volta mais tarde 🖤</p>`;
+        list.innerHTML = `<p class="feedbacks-empty">ainda não tem avaliações. volta mais tarde 🖤</p>`;
         return;
     }
     list.innerHTML = all
@@ -471,13 +459,8 @@ function renderReviewsList() {
     });
 }
 function initFeedbacksPage() {
-    renderReviewFilterOptions();
     renderFeedbacksList();
     renderReviewsList();
-    qs("#reviews-product-filter").addEventListener("change", (ev) => {
-        reviewProductFilter = ev.target.value;
-        renderReviewsList();
-    });
 }
 /* ---------------------------------------------------------------------- */
 /* Carrinho: drawer lateral                                                 */
