@@ -522,57 +522,50 @@ body::before {
 .card-footer .btn-chrome { padding: 9px 14px; font-size: 0.6rem; }
 
 /* ---------------------------------------------------------------------- */
-/* Manifesto / sobre                                                        */
+/* Página Sobre                                                             */
 /* ---------------------------------------------------------------------- */
 
-.manifesto {
-  background: var(--panel);
-  border-top: 1px solid var(--line);
+.about-main {
   border-bottom: 1px solid var(--line);
-  scroll-margin-top: 72px;
 }
 
-.manifesto[hidden] { display: none; }
-
-.manifesto-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  align-items: center;
+.about-section {
+  padding: clamp(48px, 6vw, 82px) 0 clamp(56px, 7vw, 92px);
 }
 
-.manifesto-visual {
-  aspect-ratio: 1;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 30% 30%, rgba(184, 188, 214, 0.25), transparent 60%),
-    linear-gradient(160deg, var(--panel-2), var(--void));
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.about-copy {
+  max-width: 1120px;
 }
 
-.manifesto-logo {
-  width: 42%;
-  border-radius: 50%;
-  filter: drop-shadow(0 10px 26px rgba(184, 188, 214, 0.35));
-}
-
-.manifesto-text .section-title { text-align: left; }
-
-.manifesto-quote {
+.about-title {
+  margin: 0 0 24px;
+  color: var(--chrome-100);
   font-family: var(--font-gothic);
-  font-style: italic;
-  font-size: 1.15rem;
-  line-height: 1.6;
-  color: var(--chrome-300);
-  border-left: 2px solid var(--accent);
-  padding-left: 20px;
-  margin: 22px 0;
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
 }
 
-.manifesto-text p.body-text { color: var(--text-dim); }
+.about-copy p {
+  max-width: 1080px;
+  margin: 0 0 15px;
+  color: var(--text-dim);
+  font-size: clamp(0.86rem, 0.9vw, 0.96rem);
+  line-height: 1.75;
+}
+
+.about-copy .about-lead {
+  color: var(--chrome-300);
+  font-weight: 600;
+}
+
+.about-quote {
+  margin: 26px 0 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--accent);
+  color: var(--chrome-300);
+  font-family: var(--font-gothic);
+  font-size: 1rem;
+  font-style: italic;
+}
 
 /* ---------------------------------------------------------------------- */
 /* Footer                                                                    */
@@ -891,10 +884,6 @@ body::before {
 /* ---------------------------------------------------------------------- */
 /* Responsivo                                                                */
 /* ---------------------------------------------------------------------- */
-
-@media (max-width: 860px) {
-  .manifesto-inner { grid-template-columns: 1fr; }
-}
 
 /* ==========================================================================
    Admin — painel de gerenciamento do catálogo
@@ -1819,35 +1808,43 @@ body::before,
 
 .reviews-list,
 .feedback-gallery {
-  display: flex;
-  gap: 16px;
+  display: block;
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 2px 2px 16px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scroll-behavior: smooth;
-  scrollbar-color: var(--accent-dim) var(--void);
-  scrollbar-width: thin;
+  padding: 2px 0 16px;
+  overflow: hidden;
 }
 
-.reviews-list::-webkit-scrollbar,
-.feedback-gallery::-webkit-scrollbar { height: 7px; }
-
-.reviews-list::-webkit-scrollbar-track,
-.feedback-gallery::-webkit-scrollbar-track { background: var(--void); }
-
-.reviews-list::-webkit-scrollbar-thumb,
-.feedback-gallery::-webkit-scrollbar-thumb {
-  background: var(--accent-dim);
-  border-radius: 999px;
+.auto-scroll-track {
+  display: flex;
+  width: max-content;
+  animation: auto-scroll-left var(--auto-scroll-duration, 30s) linear infinite;
+  will-change: transform;
 }
 
-.reviews-list::-webkit-scrollbar-thumb:hover,
-.feedback-gallery::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+.auto-scroll-group {
+  display: flex;
+  flex: none;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.auto-scroll-group[aria-hidden="true"] {
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes auto-scroll-left {
+  to { transform: translate3d(var(--auto-scroll-shift), 0, 0); }
+}
+
+.reviews-list:hover .auto-scroll-track,
+.reviews-list:focus-within .auto-scroll-track,
+.feedback-gallery:hover .auto-scroll-track,
+.feedback-gallery:focus-within .auto-scroll-track {
+  animation-play-state: paused;
+}
 
 .reviews-list:focus-visible,
 .feedback-gallery:focus-visible {
@@ -1901,6 +1898,19 @@ body::before,
 
 .reviews-list .feedbacks-empty,
 .feedback-gallery .feedbacks-empty { flex: 0 0 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .auto-scroll-track { animation: none; }
+  .auto-scroll-group[aria-hidden="true"] { display: none; }
+  .reviews-list,
+  .feedback-gallery {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--accent-dim) var(--void);
+    scrollbar-width: thin;
+  }
+}
 
 .admin-feedback-section {
   margin-top: 62px;
@@ -2007,7 +2017,6 @@ body::before,
   .reviews-list,
   .feedback-gallery {
     margin-right: -16px;
-    padding-right: 16px;
   }
   .reviews-list .feedback-card { flex-basis: min(86vw, 360px); }
   .feedback-gallery-card { flex-basis: min(76vw, 270px); }

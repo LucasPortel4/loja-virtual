@@ -474,21 +474,45 @@ function getAllReviewsSorted(): Review[] {
   );
 }
 
+function renderAutoScrollTrack(
+  itemCount: number,
+  minimumItemSpan: number,
+  secondsPerItem: number,
+  renderGroup: (copyIndex: number) => string
+): string {
+  const estimatedGroupWidth = itemCount * minimumItemSpan;
+  const copyCount = Math.min(
+    10,
+    Math.max(3, Math.ceil(1920 / estimatedGroupWidth) + 2)
+  );
+  const duration = Math.max(10, itemCount * secondsPerItem);
+  const shift = (100 / copyCount).toFixed(6);
+
+  const groups = Array.from({ length: copyCount }, (_, copyIndex) => {
+    const duplicateAttributes = copyIndex === 0 ? "" : ' aria-hidden="true"';
+    return `<div class="auto-scroll-group"${duplicateAttributes}>${renderGroup(copyIndex)}</div>`;
+  }).join("");
+
+  return `<div class="auto-scroll-track" style="--auto-scroll-duration: ${duration}s; --auto-scroll-shift: -${shift}%">${groups}</div>`;
+}
+
 function renderFeedbacksList(): void {
   const list = qs<HTMLElement>("#feedbacks-list");
   if (FEEDBACKS.length === 0) {
     list.innerHTML = `<p class="feedbacks-empty">os próximos feedbacks da comunidade vão aparecer aqui.</p>`;
     return;
   }
-  list.innerHTML = FEEDBACKS.map((feedback) => `
-    <article class="feedback-gallery-card">
-      <img src="${feedback.imageUrl}" alt="${escapeHtml(feedback.title || "Feedback de cliente")}" loading="lazy" />
-      <div class="feedback-gallery-copy">
-        ${feedback.title ? `<h3>${escapeHtml(feedback.title)}</h3>` : ""}
-        ${feedback.caption ? `<p>${escapeHtml(feedback.caption)}</p>` : ""}
-        ${feedback.productName ? `<span>${escapeHtml(feedback.productName)}</span>` : ""}
-      </div>
-    </article>`).join("");
+  list.innerHTML = renderAutoScrollTrack(FEEDBACKS.length, 261, 8, () =>
+    FEEDBACKS.map((feedback) => `
+      <article class="feedback-gallery-card">
+        <img src="${feedback.imageUrl}" alt="${escapeHtml(feedback.title || "Feedback de cliente")}" loading="lazy" />
+        <div class="feedback-gallery-copy">
+          ${feedback.title ? `<h3>${escapeHtml(feedback.title)}</h3>` : ""}
+          ${feedback.caption ? `<p>${escapeHtml(feedback.caption)}</p>` : ""}
+          ${feedback.productName ? `<span>${escapeHtml(feedback.productName)}</span>` : ""}
+        </div>
+      </article>`).join("")
+  );
 }
 
 function renderReviewsList(): void {
@@ -500,20 +524,22 @@ function renderReviewsList(): void {
     return;
   }
 
-  list.innerHTML = all
-    .map((r) => {
+  list.innerHTML = renderAutoScrollTrack(all.length, 316, 10, (copyIndex) =>
+    all.map((r) => {
       const product = getProductById(PRODUCTS, r.productId);
       const productName = product ? product.name : "produto removido do catálogo";
+      const mediaUid = `fb-${copyIndex}-${r.id}`;
       const thumb = product
-        ? productMedia(product, `fb-${r.id}`)
-        : iconSvg("choker", `fb-${r.id}`);
+        ? productMedia(product, mediaUid)
+        : iconSvg("choker", mediaUid);
+      const duplicateTabIndex = copyIndex === 0 ? "" : ' tabindex="-1"';
 
       return `
       <article class="feedback-card">
         <div class="feedback-card-product">
           <div class="feedback-thumb">${thumb}</div>
           <div class="feedback-product-info">
-            <button type="button" class="feedback-product-link" data-id="${r.productId}" ${product ? "" : "disabled"}>${productName}</button>
+            <button type="button" class="feedback-product-link" data-id="${r.productId}"${duplicateTabIndex} ${product ? "" : "disabled"}>${productName}</button>
             <div class="feedback-card-head">
               ${starsHtml(r.rating)}
               <span class="review-date">${formatReviewDate(r.createdAt)}</span>
@@ -524,9 +550,10 @@ function renderReviewsList(): void {
         ${r.comment ? `<p class="feedback-comment">${r.comment}</p>` : ""}
       </article>`;
     })
-    .join("");
+    .join("")
+  );
 
-  list.querySelectorAll<HTMLButtonElement>(".feedback-product-link").forEach((btn) => {
+  list.querySelectorAll<HTMLButtonElement>(".auto-scroll-group:not([aria-hidden]) .feedback-product-link").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = btn.dataset.id!;
       if (getProductById(PRODUCTS, id)) openProductDetail(id);
@@ -708,22 +735,6 @@ function initMobileMenu(): void {
 }
 
 /* ---------------------------------------------------------------------- */
-/* Sobre — permanece oculto até ser solicitado                              */
-/* ---------------------------------------------------------------------- */
-
-function initAboutSection(): void {
-  const section = qs<HTMLElement>("#manifesto");
-  const links = document.querySelectorAll<HTMLAnchorElement>('a[href="#manifesto"]');
-
-  links.forEach((link) => link.addEventListener("click", (ev) => {
-    ev.preventDefault();
-    section.hidden = false;
-    links.forEach((item) => item.setAttribute("aria-expanded", "true"));
-    requestAnimationFrame(() => section.scrollIntoView({ behavior: "smooth", block: "start" }));
-  }));
-}
-
-/* ---------------------------------------------------------------------- */
 /* Ano no rodapé                                                            */
 /* ---------------------------------------------------------------------- */
 
@@ -749,7 +760,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   initCartDrawer();
   initCheckout();
   initMobileMenu();
-  initAboutSection();
   initFooterYear();
   initProductDetailModal();
   initFeedbacksPage();
