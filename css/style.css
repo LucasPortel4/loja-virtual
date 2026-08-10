@@ -1747,12 +1747,25 @@ body::before,
 .hero-glow { display: none; }
 
 .site-header {
-  padding: 14px 24px;
+  padding: 18px clamp(20px, 1.8vw, 34px);
   background: rgba(8, 7, 12, 0.98);
   backdrop-filter: none;
 }
 
-.site-nav { gap: 20px; }
+.site-header .logo {
+  gap: 12px;
+  font-size: 1.8rem;
+}
+
+.site-header .logo-img {
+  width: 50px;
+  height: 50px;
+}
+
+.site-nav {
+  gap: 24px;
+  font-size: 0.74rem;
+}
 
 .hero { padding: 72px 24px 60px; }
 .hero-title { font-size: clamp(3rem, 8vw, 5.5rem); }
@@ -1976,7 +1989,19 @@ body::before,
 .admin-feedbacks-grid .feedbacks-empty { flex: 0 0 100%; }
 
 @media (max-width: 720px) {
-  .site-header { padding: 12px 16px; }
+  .site-header { padding: 11px 16px; }
+  .site-header .logo {
+    gap: 10px;
+    font-size: 1.65rem;
+  }
+  .site-header .logo-img {
+    width: 46px;
+    height: 46px;
+  }
+  .site-nav {
+    top: 69px;
+    gap: 0;
+  }
   .hero { padding: 58px 20px 52px; }
   .section { padding: 52px 0; }
   .reviews-list,
