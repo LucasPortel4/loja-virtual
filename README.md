@@ -47,7 +47,7 @@ ecommerce-y2k-gotico/
 3. Abra `index.html` no navegador (ou use a extensão "Live Server" do
    VS Code / `npx serve .`).
 
-Hoje o catálogo (`PRODUCTS`), o carrinho e o formulário de newsletter são
+Hoje o catálogo (`PRODUCTS`) e o carrinho são
 100% no front-end. O carrinho persiste em `localStorage`, então funciona sem
 back-end nenhum.
 

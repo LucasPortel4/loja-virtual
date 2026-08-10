@@ -16,11 +16,9 @@
       <span>✦ FRETE GRÁTIS ACIMA DE R$ 300</span>
       <span>✝ NOVA LEVA A CADA LUA CHEIA</span>
       <span>✦ TROCA GRÁTIS EM ATÉ 30 DIAS</span>
-      <span>✝ ENTRE PRO CULTO E GANHE 10% OFF</span>
       <span>✦ FRETE GRÁTIS ACIMA DE R$ 300</span>
       <span>✝ NOVA LEVA A CADA LUA CHEIA</span>
       <span>✦ TROCA GRÁTIS EM ATÉ 30 DIAS</span>
-      <span>✝ ENTRE PRO CULTO E GANHE 10% OFF</span>
     </div>
   </div>
 
@@ -35,7 +33,7 @@
       <a href="#produtos">Catálogo</a>
       <a href="#feedbacks">Feedbacks</a>
       <a href="#avaliacoes">Avaliações</a>
-      <a href="#manifesto">Sobre</a>
+      <a href="#manifesto" aria-controls="manifesto" aria-expanded="false">Sobre</a>
     </nav>
 
     <div class="header-actions">
@@ -57,7 +55,7 @@
     <p class="hero-sub">Cromo, corrente e renda rasgada. Moda para quem nasceu entre o Y2K e o cemitério.</p>
     <div class="hero-cta">
       <a href="#produtos" class="btn-chrome">Ver coleção</a>
-      <a href="#manifesto" class="btn-ghost">Nosso manifesto</a>
+      <a href="#manifesto" class="btn-ghost" aria-controls="manifesto" aria-expanded="false">Nosso manifesto</a>
     </div>
   </section>
 
@@ -109,7 +107,7 @@
   </section>
 
   <!-- Manifesto -->
-  <section class="manifesto" id="manifesto">
+  <section class="manifesto" id="manifesto" hidden>
     <div class="container manifesto-inner">
       <div class="manifesto-visual">
         <img src="assets/logo.png" alt="After Heaven Clothes" class="manifesto-logo" />
@@ -123,26 +121,18 @@
     </div>
   </section>
 
-  <!-- Newsletter -->
-  <section class="newsletter" id="culto">
-    <h2 class="newsletter-title">Entre pro <span class="chrome-text">culto</span></h2>
-    <p class="newsletter-sub">Receba primeiro as novas levas, drops secretos e 10% de desconto na primeira invocação.</p>
-    <form class="newsletter-form" id="newsletter-form">
-      <label for="newsletter-email" class="sr-only" style="position:absolute;left:-9999px;">E-mail</label>
-      <input type="email" id="newsletter-email" placeholder="seu@email.com" required />
-      <button class="btn-chrome" type="submit">Invocar</button>
-    </form>
-  </section>
-
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="#top" class="logo">
-            <img src="assets/logo.png" alt="After Heaven Clothes" class="logo-img" />
-            <span class="logo-word">after<span class="chrome-text">heaven</span></span>
-          </a>
+          <div class="footer-brand-row">
+            <a href="#top" class="logo">
+              <img src="assets/logo.png" alt="After Heaven Clothes" class="logo-img" />
+              <span class="logo-word">after<span class="chrome-text">heaven</span></span>
+            </a>
+            <a href="#manifesto" class="footer-about-link" aria-controls="manifesto" aria-expanded="false">Sobre</a>
+          </div>
           <p>Moda Y2K gótica para quem vive entre dois séculos.</p>
         </div>
         <div class="footer-cols">
@@ -153,16 +143,11 @@
             <a href="#produtos">Calçados</a>
           </div>
           <div class="footer-col">
+            <h4>Redes sociais</h4>
             <a href="https://www.instagram.com/afterheaven.clothes/" target="_blank" rel="noopener">Instagram</a>
             <a href="#">TikTok</a>
           </div>
         </div>
-      </div>
-
-      <div class="webring" aria-hidden="true">
-        <span class="webring-badge">« webring ✝ »</span>
-        <span class="webring-badge">best viewed at 1024x768</span>
-        <span class="webring-badge">100% handmade curses</span>
       </div>
 
       <div class="footer-bottom">

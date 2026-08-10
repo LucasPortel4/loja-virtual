@@ -734,18 +734,19 @@ function initMobileMenu(): void {
 }
 
 /* ---------------------------------------------------------------------- */
-/* Newsletter (mock — sem back-end ainda)                                  */
+/* Sobre — permanece oculto até ser solicitado                              */
 /* ---------------------------------------------------------------------- */
 
-function initNewsletter(): void {
-  const form = qs<HTMLFormElement>("#newsletter-form");
-  form.addEventListener("submit", (ev) => {
+function initAboutSection(): void {
+  const section = qs<HTMLElement>("#manifesto");
+  const links = document.querySelectorAll<HTMLAnchorElement>('a[href="#manifesto"]');
+
+  links.forEach((link) => link.addEventListener("click", (ev) => {
     ev.preventDefault();
-    const input = qs<HTMLInputElement>("#newsletter-email", form);
-    if (!input.value.trim()) return;
-    toast("bem-vindo(a) ao culto. confirme no seu e-mail em breve.");
-    form.reset();
-  });
+    section.hidden = false;
+    links.forEach((item) => item.setAttribute("aria-expanded", "true"));
+    requestAnimationFrame(() => section.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }));
 }
 
 /* ---------------------------------------------------------------------- */
@@ -774,7 +775,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   initCartDrawer();
   initCheckout();
   initMobileMenu();
-  initNewsletter();
+  initAboutSection();
   initFooterYear();
   initProductDetailModal();
   initFeedbacksPage();

@@ -631,18 +631,17 @@ function initMobileMenu() {
     }));
 }
 /* ---------------------------------------------------------------------- */
-/* Newsletter (mock — sem back-end ainda)                                  */
+/* Sobre — permanece oculto até ser solicitado                              */
 /* ---------------------------------------------------------------------- */
-function initNewsletter() {
-    const form = qs("#newsletter-form");
-    form.addEventListener("submit", (ev) => {
+function initAboutSection() {
+    const section = qs("#manifesto");
+    const links = document.querySelectorAll('a[href="#manifesto"]');
+    links.forEach((link) => link.addEventListener("click", (ev) => {
         ev.preventDefault();
-        const input = qs("#newsletter-email", form);
-        if (!input.value.trim())
-            return;
-        toast("bem-vindo(a) ao culto. confirme no seu e-mail em breve.");
-        form.reset();
-    });
+        section.hidden = false;
+        links.forEach((item) => item.setAttribute("aria-expanded", "true"));
+        requestAnimationFrame(() => section.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }));
 }
 /* ---------------------------------------------------------------------- */
 /* Ano no rodapé                                                            */
@@ -668,7 +667,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     initCartDrawer();
     initCheckout();
     initMobileMenu();
-    initNewsletter();
+    initAboutSection();
     initFooterYear();
     initProductDetailModal();
     initFeedbacksPage();
